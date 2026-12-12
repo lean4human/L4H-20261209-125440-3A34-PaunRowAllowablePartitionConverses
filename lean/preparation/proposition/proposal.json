@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $t\\ge 2$, let $d_0,\\ldots,d_t$ be positive integers, and let $P_s$ be a nonnegative real $d_{s-1}\\times d_s$ matrix for $1\\le s\\le t$.",
+      "id": "factor-domains",
+      "lean_fragment": "/-- Adjacent dimensions give the row and column sizes of each factor. -/\nabbrev PaunPartitionConverses.Factors {t : ℕ} (d : Fin (t + 1) → ℕ) :=\n  (i : Fin t) → Matrix (Fin (d i.castSucc)) (Fin (d i.succ)) ℝ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose that each factor is row-allowable, meaning that every row has a positive entry.",
+      "id": "row-allowability",
+      "lean_fragment": "/-- Definition 1.2 on the paper's domain of nonnegative matrices. -/\ndef PaunPartitionConverses.RowAllowable {m n : ℕ} (M : Matrix (Fin m) (Fin n) ℝ) : Prop :=\n  (∀ i j, 0 ≤ M i j) ∧ ∀ i, ∃ j, 0 < M i j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each partition consists of nonempty pairwise disjoint blocks covering the entire index set.",
+      "id": "partitions",
+      "lean_fragment": "/-- Partitions into nonempty disjoint blocks covering the entire index set. -/\nabbrev PaunPartitionConverses.Partition (m : ℕ) := Finpartition (univ : Finset (Fin m))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For row and column partitions $\\Delta$ and $\\Sigma$, say that $P$ is $[\\Delta]$-positive on $\\Sigma$ if for every $V\\in\\Sigma$ there is a block $U\\in\\Delta$ such that $\\sum_{j\\in V}P_{ij}>0$ for every $i\\in U$.",
+      "id": "block-positivity",
+      "lean_fragment": "/-- Definition 1.18, with sum-positivity over the chosen row and column blocks. -/\ndef PaunPartitionConverses.BracketedPositive {m n : ℕ} (M : Matrix (Fin m) (Fin n) ℝ)\n    (rows : PaunPartitionConverses.Partition m)\n    (cols : PaunPartitionConverses.Partition n) : Prop :=\n  ∀ V ∈ cols.parts, ∃ U ∈ rows.parts, ∀ i ∈ U, 0 < ∑ j ∈ V, M i j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Given endpoint partitions $\\Delta_0$ and $\\Delta_t$, ask for intermediate partitions $\\Delta_1,\\ldots,\\Delta_{t-1}$ such that each $P_s$ is $[\\Delta_{s-1}]$-positive on $\\Delta_s$.",
+      "id": "partition-chain",
+      "lean_fragment": "/-- The partitions at the two ends must equal the prescribed endpoints. -/\ndef PaunPartitionConverses.HasPartitionChain {t : ℕ} {d : Fin (t + 1) → ℕ}\n    (M : PaunPartitionConverses.Factors d) (first : PaunPartitionConverses.Partition (d 0))\n    (last : PaunPartitionConverses.Partition (d (Fin.last t))) : Prop :=\n  ∃ Δ : (i : Fin (t + 1)) → PaunPartitionConverses.Partition (d i),\n    Δ 0 = first ∧ Δ (Fin.last t) = last ∧\n      ∀ i : Fin t, PaunPartitionConverses.BracketedPositive (M i) (Δ i.castSucc) (Δ i.succ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. **Theorem 1.20.** For arbitrary prescribed endpoint partitions, do the intermediate partitions necessarily exist if $P_1\\cdots P_t$ is $[\\Delta_0]$-positive on $\\Delta_t$?",
+      "id": "general-converse",
+      "lean_fragment": "def PaunPartitionConverses.GeneralConverse : Prop :=\n  ∀ (t : ℕ), 2 ≤ t → ∀ (d : Fin (t + 1) → ℕ), (∀ i, 0 < d i) →\n    ∀ (M : PaunPartitionConverses.Factors d) (first : PaunPartitionConverses.Partition (d 0))\n      (last : PaunPartitionConverses.Partition (d (Fin.last t))),\n      (∀ i, PaunPartitionConverses.RowAllowable (M i)) →\n      PaunPartitionConverses.BracketedPositive (PaunPartitionConverses.product d M) first last →\n      PaunPartitionConverses.HasPartitionChain M first last",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. **Theorem 1.21.** Prescribe the single block of all $d_0$ row indices at the first endpoint and the partition into singleton column indices at the last endpoint. Do the intermediate partitions necessarily exist if every entry of $P_1\\cdots P_t$ is strictly positive?",
+      "id": "fixed-endpoint-converse",
+      "lean_fragment": "def PaunPartitionConverses.FixedEndpointConverse : Prop :=\n  ∀ (t : ℕ), 2 ≤ t → ∀ (d : Fin (t + 1) → ℕ) (hd : ∀ i, 0 < d i)\n    (M : PaunPartitionConverses.Factors d),\n    (∀ i, PaunPartitionConverses.RowAllowable (M i)) →\n    (∀ i j, 0 < PaunPartitionConverses.product d M i j) →\n    PaunPartitionConverses.HasPartitionChain M (PaunPartitionConverses.oneBlock (hd 0)) ⊥",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Are both of the following converses valid for all such chains?",
+      "id": "both-questions",
+      "lean_fragment": "/-- The two proposed converses of Remark 1.22 in arXiv:2611.41266v1. -/\ndef wishpool_target_prop : Prop :=\n  PaunPartitionConverses.GeneralConverse ∧ PaunPartitionConverses.FixedEndpointConverse",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-95211386cb33ef19ff14337cd30d40c5e26ab0e5",
+  "reading": {
+    "en": {
+      "contribution": "The question asks for a single partition of each intermediate index set, with every index covered and all consecutive factors meeting the block positivity condition. It asks separately about arbitrary prescribed endpoints and the one block and singleton block endpoints.",
+      "credit": "Udrea Păun posed both questions in Remark 1.22 of the 2026 preprint. Păun gave the sufficient directions in the results cited there. Trureturing formalized the later refutations, using two row stochastic factors whose product has strictly positive entries.",
+      "motivation": "A matrix product may have the required positivity even when the individual factors lack compatible partitions. Păun asks whether a positive entry in every row of every nonnegative factor is enough to make the partition conditions necessary.",
+      "statement": "Let $t\\ge 2$, let $d_0,\\ldots,d_t$ be positive integers, and let $P_s$ be a nonnegative real $d_{s-1}\\times d_s$ matrix for $1\\le s\\le t$. Suppose that each factor is row-allowable, meaning that every row has a positive entry.\n\nFor row and column partitions $\\Delta$ and $\\Sigma$, say that $P$ is $[\\Delta]$-positive on $\\Sigma$ if for every $V\\in\\Sigma$ there is a block $U\\in\\Delta$ such that $\\sum_{j\\in V}P_{ij}>0$ for every $i\\in U$.\n\nGiven endpoint partitions $\\Delta_0$ and $\\Delta_t$, ask for intermediate partitions $\\Delta_1,\\ldots,\\Delta_{t-1}$ such that each $P_s$ is $[\\Delta_{s-1}]$-positive on $\\Delta_s$. Are both of the following converses valid for all such chains?\n\n1. **Theorem 1.20.** For arbitrary prescribed endpoint partitions, do the intermediate partitions necessarily exist if $P_1\\cdots P_t$ is $[\\Delta_0]$-positive on $\\Delta_t$?\n2. **Theorem 1.21.** Prescribe the single block of all $d_0$ row indices at the first endpoint and the partition into singleton column indices at the last endpoint. Do the intermediate partitions necessarily exist if every entry of $P_1\\cdots P_t$ is strictly positive?",
+      "title": "Păun’s row-allowable partition converses for Theorems 1.20 and 1.21"
+    },
+    "zh": {
+      "contribution": "原题要求为每个中间指标集选定一个覆盖全体指标的划分，并使相邻划分之间的每个因子满足块和正性。题目分别询问任意给定端点以及首端为单块、末端为单元素块时的情形。",
+      "credit": "Udrea Păun 在二零二六年预印本的备注一点二二提出这两问，充分性来自他在同页引用的早期工作。Trureturing 随后用两个乘积逐项为正的行随机因子给出两条逆命题的形式化否证。",
+      "motivation": "矩阵乘积可以具备所需的正性，而各因子之间未必存在相容的划分。Păun 询问，若每个非负因子的每一行都有正元素，逐因子的划分条件是否就成为必要条件。",
+      "statement": "设 $t\\ge 2$，$d_0,\\ldots,d_t$ 为正整数。对 $1\\le s\\le t$，设 $P_s$ 为 $d_{s-1}\\times d_s$ 的非负实矩阵。假设每个因子均为行容许矩阵，即每一行至少有一个正元素。\n\n给定行指标划分 $\\Delta$ 和列指标划分 $\\Sigma$，若对每个 $V\\in\\Sigma$，都存在 $U\\in\\Delta$ 使得对每个 $i\\in U$ 均有 $\\sum_{j\\in V}P_{ij}>0$，则称 $P$ 在 $\\Sigma$ 上为 $[\\Delta]$-正。\n\n给定两端划分 $\\Delta_0$ 和 $\\Delta_t$，所求的是中间划分 $\\Delta_1,\\ldots,\\Delta_{t-1}$，使每个 $P_s$ 在 $\\Delta_s$ 上为 $[\\Delta_{s-1}]$-正。以下两条逆命题对所有这样的矩阵链是否都成立？\n\n1. **定理 1.20。** 任意预先指定两端划分。如果 $P_1\\cdots P_t$ 在 $\\Delta_t$ 上为 $[\\Delta_0]$-正，所求中间划分是否一定存在？\n2. **定理 1.21。** 首端以全体 $d_0$ 个行指标为唯一的块，末端将列指标划分为单元素块。如果 $P_1\\cdots P_t$ 的每个元素都严格为正，所求中间划分是否一定存在？",
+      "title": "Păun 关于行容许矩阵的划分逆命题（定理 1.20 和 1.21）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-125440-3A34-PaunRowAllowablePartitionConverses",
+  "review_scope": {
+    "boundary_cases": "Two factors give one intermediate partition, as in the example in Remark 1.22. With one factor the chain condition follows directly from the product hypothesis. Singleton index sets are included and empty index sets are excluded.",
+    "correspondence": {
+      "conclusion": "Each proposed converse asserts the existence of intermediate partitions which, together with the prescribed endpoints, certify the factors one at a time by Definition 1.18.",
+      "correspondence": "A dependent dimension family makes adjacent matrix indices agree. A single partition family enforces the two endpoint equalities and makes the same intermediate partition serve both adjacent factors. The target is the conjunction of the two converse implications.",
+      "definitions": "Definitions 1.2 and 1.3 give row allowability and row sums over a column block. Definition 1.18 defines positivity on a column partition by choosing a row block for each column block. The partitions preceding Definition 1.17 have nonempty blocks.",
+      "hypotheses": "The matrices are nonnegative real and may have different positive adjacent dimensions. Every factor has a positive entry in each row. The first converse assumes block positivity of the product and the second assumes strict positivity of all its entries.",
+      "reviewer": "site-review-T9S6YH-7yWOaP5ZhxYT6lsRAIpJlbTjeIG1_98OVbBE",
+      "scope": "The manuscript contains both necessity statements explicitly asked in Remark 1.22. The sufficient directions are Theorems 1.20 and 1.21 in the source. Definition 1.19 governs the distinct second counting question of Problem 1.25.",
+      "source_statement": "The final question in Remark 1.22 on page 13 of Udrea Păun’s preprint asks whether row allowability makes the factor partition conditions from Theorems 1.20 and 1.21 necessary as well as sufficient."
+    },
+    "dependencies": "The frozen definitions use Mathlib finite partitions, matrices and real arithmetic. Păun’s earlier Theorems 2.15 and 2.17 supply the sufficient directions. The separate proof contribution can cite the registered Trureturing refutations.",
+    "domains": "The target uses real matrices with natural number dimensions and a finite type for each index set. Partitions consist of pairwise disjoint nonempty blocks whose union is the whole index set.",
+    "nonvacuity": "Two square identity factors give admissible inputs to the general implication with both endpoint partitions singleton. Two factors with all entries strictly positive give admissible inputs to the fixed endpoint implication.",
+    "preparer": "site-publication-95211386cb33ef19ff14337cd30d40c5e26ab0e5",
+    "reviewer": "site-review-T9S6YH-7yWOaP5ZhxYT6lsRAIpJlbTjeIG1_98OVbBE",
+    "source_sha256": "a1f26841632a660676637df63b6a9725170d156985f97245c8b38404035f136d",
+    "target_digest": "2f6a147643c491f0be4cc5051484a8725652b0dd8d67a73e55791b77a9c0d5f6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Udrea Păun"
+    ],
+    "locator": "§1, Remark 1.22, printed and PDF p. 13, final two sentences beginning “When all matrices are row-allowable”. Theorems 1.20–1.21 are on the same page. Definitions 1.2–1.3 and 1.18 are on pp. 2 and 12.",
+    "path": "README.md",
+    "prior_credit": "Udrea Păun posed the two row-allowable converses in Remark 1.22. Its example has a zero row in the second factor. TrureTuring (The Omega Institute) registered Lean refutations of both converses using two row-stochastic factors with strictly positive product. The arbitrary-endpoint converse implies the fixed-endpoint converse by specializing to the one-block and singleton partitions.",
+    "revision": "95211386cb33ef19ff14337cd30d40c5e26ab0e5",
+    "sha256": "a1f26841632a660676637df63b6a9725170d156985f97245c8b38404035f136d"
+  },
+  "source_digest": "a1f26841632a660676637df63b6a9725170d156985f97245c8b38404035f136d",
+  "sources": {
+    "README.md": {
+      "sha256": "a1f26841632a660676637df63b6a9725170d156985f97245c8b38404035f136d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Real.Basic\nimport Mathlib.Data.Matrix.Mul\nimport Mathlib.Order.Partition.Finpartition\n\nopen Finset Matrix\nopen scoped BigOperators\n\n/-- Partitions into nonempty disjoint blocks covering the entire index set. -/\nabbrev PaunPartitionConverses.Partition (m : ℕ) := Finpartition (univ : Finset (Fin m))\n\n/-- The row endpoint of Theorem 1.21. -/\nnoncomputable def PaunPartitionConverses.oneBlock {m : ℕ} (hm : 0 < m) :\n    PaunPartitionConverses.Partition m :=\n  Finpartition.indiscrete (Finset.univ_nonempty_iff.mpr ⟨⟨0, hm⟩⟩).ne_empty\n\n/-- Definition 1.2 on the paper's domain of nonnegative matrices. -/\ndef PaunPartitionConverses.RowAllowable {m n : ℕ} (M : Matrix (Fin m) (Fin n) ℝ) : Prop :=\n  (∀ i j, 0 ≤ M i j) ∧ ∀ i, ∃ j, 0 < M i j\n\n/-- Definition 1.18, with sum-positivity over the chosen row and column blocks. -/\ndef PaunPartitionConverses.BracketedPositive {m n : ℕ} (M : Matrix (Fin m) (Fin n) ℝ)\n    (rows : PaunPartitionConverses.Partition m)\n    (cols : PaunPartitionConverses.Partition n) : Prop :=\n  ∀ V ∈ cols.parts, ∃ U ∈ rows.parts, ∀ i ∈ U, 0 < ∑ j ∈ V, M i j\n\n/-- Adjacent dimensions give the row and column sizes of each factor. -/\nabbrev PaunPartitionConverses.Factors {t : ℕ} (d : Fin (t + 1) → ℕ) :=\n  (i : Fin t) → Matrix (Fin (d i.castSucc)) (Fin (d i.succ)) ℝ\n\n/-- The factors multiply in their given order, with the identity for the empty chain. -/\nnoncomputable def PaunPartitionConverses.product : {t : ℕ} → (d : Fin (t + 1) → ℕ) → PaunPartitionConverses.Factors d →\n    Matrix (Fin (d 0)) (Fin (d (Fin.last t))) ℝ\n  | 0, d, _ => by\n      change Matrix (Fin (d 0)) (Fin (d 0)) ℝ\n      exact 1\n  | t + 1, d, M =>\n      M 0 * PaunPartitionConverses.product (fun i => d i.succ) (fun i => M i.succ)\n\n/-- The partitions at the two ends must equal the prescribed endpoints. -/\ndef PaunPartitionConverses.HasPartitionChain {t : ℕ} {d : Fin (t + 1) → ℕ}\n    (M : PaunPartitionConverses.Factors d) (first : PaunPartitionConverses.Partition (d 0))\n    (last : PaunPartitionConverses.Partition (d (Fin.last t))) : Prop :=\n  ∃ Δ : (i : Fin (t + 1)) → PaunPartitionConverses.Partition (d i),\n    Δ 0 = first ∧ Δ (Fin.last t) = last ∧\n      ∀ i : Fin t, PaunPartitionConverses.BracketedPositive (M i) (Δ i.castSucc) (Δ i.succ)\n\n/-- The proposed row-allowable necessity of the factor conditions in Theorem 1.20. -/\ndef PaunPartitionConverses.GeneralConverse : Prop :=\n  ∀ (t : ℕ), 2 ≤ t → ∀ (d : Fin (t + 1) → ℕ), (∀ i, 0 < d i) →\n    ∀ (M : PaunPartitionConverses.Factors d) (first : PaunPartitionConverses.Partition (d 0))\n      (last : PaunPartitionConverses.Partition (d (Fin.last t))),\n      (∀ i, PaunPartitionConverses.RowAllowable (M i)) →\n      PaunPartitionConverses.BracketedPositive (PaunPartitionConverses.product d M) first last →\n      PaunPartitionConverses.HasPartitionChain M first last\n\n/-- The proposed row-allowable necessity of the factor conditions in Theorem 1.21. -/\ndef PaunPartitionConverses.FixedEndpointConverse : Prop :=\n  ∀ (t : ℕ), 2 ≤ t → ∀ (d : Fin (t + 1) → ℕ) (hd : ∀ i, 0 < d i)\n    (M : PaunPartitionConverses.Factors d),\n    (∀ i, PaunPartitionConverses.RowAllowable (M i)) →\n    (∀ i j, 0 < PaunPartitionConverses.product d M i j) →\n    PaunPartitionConverses.HasPartitionChain M (PaunPartitionConverses.oneBlock (hd 0)) ⊥\n\n/-- The two proposed converses of Remark 1.22 in arXiv:2611.41266v1. -/\ndef wishpool_target_prop : Prop :=\n  PaunPartitionConverses.GeneralConverse ∧ PaunPartitionConverses.FixedEndpointConverse\n",
+    "state": "preparing",
+    "target_digest": "2f6a147643c491f0be4cc5051484a8725652b0dd8d67a73e55791b77a9c0d5f6"
+  },
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "这两条逆命题考察能否为各中间指标集各选一个划分，从而逐因子验证乘积的正性。划分须覆盖每个指标，而定理 1.6 中的子集链只要求各子集非空。"
         }
       },
+      "review": {
+        "boundary_cases": "Two factors give one intermediate partition, as in the example in Remark 1.22. With one factor the chain condition follows directly from the product hypothesis. Singleton index sets are included and empty index sets are excluded.",
+        "correspondence": {
+          "conclusion": "Each proposed converse asserts the existence of intermediate partitions which, together with the prescribed endpoints, certify the factors one at a time by Definition 1.18.",
+          "correspondence": "A dependent dimension family makes adjacent matrix indices agree. A single partition family enforces the two endpoint equalities and makes the same intermediate partition serve both adjacent factors. The target is the conjunction of the two converse implications.",
+          "definitions": "Definitions 1.2 and 1.3 give row allowability and row sums over a column block. Definition 1.18 defines positivity on a column partition by choosing a row block for each column block. The partitions preceding Definition 1.17 have nonempty blocks.",
+          "hypotheses": "The matrices are nonnegative real and may have different positive adjacent dimensions. Every factor has a positive entry in each row. The first converse assumes block positivity of the product and the second assumes strict positivity of all its entries.",
+          "reviewer": "site-review-T9S6YH-7yWOaP5ZhxYT6lsRAIpJlbTjeIG1_98OVbBE",
+          "scope": "The manuscript contains both necessity statements explicitly asked in Remark 1.22. The sufficient directions are Theorems 1.20 and 1.21 in the source. Definition 1.19 governs the distinct second counting question of Problem 1.25.",
+          "source_statement": "The final question in Remark 1.22 on page 13 of Udrea Păun’s preprint asks whether row allowability makes the factor partition conditions from Theorems 1.20 and 1.21 necessary as well as sufficient."
+        },
+        "dependencies": "The frozen definitions use Mathlib finite partitions, matrices and real arithmetic. Păun’s earlier Theorems 2.15 and 2.17 supply the sufficient directions. The separate proof contribution can cite the registered Trureturing refutations.",
+        "domains": "The target uses real matrices with natural number dimensions and a finite type for each index set. Partitions consist of pairwise disjoint nonempty blocks whose union is the whole index set.",
+        "evidence": {
+          "audit_sha256": "ecb4b85b2d95519538526558c7bbde5fdaf6a663e46e4e854e113eac8bc1cc0d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5f3998c5f92d3c9a3dad5f0d2b133425c10416e00c6675c5fdbd3764aa5d80ff"
+        },
+        "nonvacuity": "Two square identity factors give admissible inputs to the general implication with both endpoint partitions singleton. Two factors with all entries strictly positive give admissible inputs to the fixed endpoint implication.",
+        "preparer": "site-publication-95211386cb33ef19ff14337cd30d40c5e26ab0e5",
+        "reviewer": "site-review-T9S6YH-7yWOaP5ZhxYT6lsRAIpJlbTjeIG1_98OVbBE",
+        "source_sha256": "a1f26841632a660676637df63b6a9725170d156985f97245c8b38404035f136d",
+        "target_digest": "2f6a147643c491f0be4cc5051484a8725652b0dd8d67a73e55791b77a9c0d5f6"
+      },
       "source": {
         "authors": [
           "Udrea Păun"
@@ -34,7 +58,7 @@
         "revision": "95211386cb33ef19ff14337cd30d40c5e26ab0e5",
         "sha256": "a1f26841632a660676637df63b6a9725170d156985f97245c8b38404035f136d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2f6a147643c491f0be4cc5051484a8725652b0dd8d67a73e55791b77a9c0d5f6"
     }
   }
